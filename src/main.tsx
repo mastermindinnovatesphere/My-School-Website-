@@ -1,3 +1,4 @@
+import seo from "./seo.json";
 import { HeroFilm } from "./HeroFilm";
 import { Videos } from "./Videos";
 import logo from "./logo.jpg";
@@ -54,18 +55,13 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = t("en", "ta");
     localStorage.setItem("language", t("en", "ta"));
-    document.title = title + " | " + school.name;
-    document
-      .querySelector("meta[name=description]")
-      ?.setAttribute(
-        "content",
-        title +
-          " — " +
-          school.name +
-          ", Gudalur, Theni. " +
-          t("School information for families.", "பெற்றோருக்கான பள்ளி விவரங்கள்."),
-      );
-  }, [title, ta]);
+    const entry = Object.hasOwn(seo,path) ? seo[path as keyof typeof seo] : undefined;
+    document.title = !ta && entry ? entry[0] : title+" | "+school.name+" • Gudalur, Theni";
+    document.querySelector('meta[name="description"]')?.setAttribute("content",ta ? title+" | மழலையர் மெட்ரிக் மேல்நிலைப் பள்ளி, கூடலூர், தேனி. எல்.கே.ஜி. முதல் பன்னிரண்டாம் வகுப்பு வரை." : entry?.[1] || title);
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if(canonical)canonical.href=new URL('/'+path,canonical.href).href;
+    document.querySelector('meta[name="robots"]')?.setAttribute("content",valid?"index,follow":"noindex");
+  }, [title,ta,path,valid]);
   useEffect(() => {
     open(false);
     window.scrollTo(0, 0);
