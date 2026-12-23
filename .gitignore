@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.firebase/
+.env*
+Mazhalaiyar.html
+Mazhalaiyar-Offline.html
+.vercel/
