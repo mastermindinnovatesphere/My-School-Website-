@@ -455,6 +455,17 @@ function App() {
             ))}
           </div>
           © {new Date().getFullYear()} {school.name}
+          <div className="mt-5 border-t border-white/15 pt-4 text-center text-sm tracking-wide text-slate-300">
+            This website was developed by{" "}
+            <a
+              href="https://mastermindinnovatesphere.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#C6A052] hover:text-white transition-colors duration-300"
+            >
+              Mastermind Innovate Sphere
+            </a>
+          </div>
         </div>
       </footer>
     </>
